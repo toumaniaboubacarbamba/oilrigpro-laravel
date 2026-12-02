@@ -15,11 +15,11 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        User::firstOrCreate(
+            ['email' => 'admin@oilrigpro.test'],
+            ['name' => 'Admin', 'password' => 'ChangeMe123!'], // le cast 'hashed' s'occupe du hash
+        );
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        $this->call(ProjectSeeder::class);
     }
 }
