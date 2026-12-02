@@ -46,8 +46,10 @@
             <div class="reveal cf-left" style="transition-delay:0ms"><span class="eyebrow">Drop Us a Line</span>
                 <h2 class="title-xl">Reach Out to Us Anytime</h2>
                 <p class="cf-intro">Get in touch to discuss your employee wellbeing needs today.</p>
-                <form class="cf-form" action="#"><label>Your name<input type="text" /></label><label>Your email<input type="email" /></label><label>Phone number<input type="tel" /></label><label>Your subject<input type="text" /></label><label class="full">Your message (optional)<textarea rows="5"></textarea></label>
-                    <div class="full"><button type="button" class="btn btn-primary btn-md">Get In Touch</button></div>
+                <form class="cf-form" action="{{ route('contact.store') }}" method="POST">@csrf
+                    @if (session('success'))<p class="cf-success">{{ session('success') }}</p>@endif
+                    <label>Your name<input type="text" name="name" value="{{ old('name') }}" required /></label><label>Your email<input type="email" name="email" value="{{ old('email') }}" required /></label><label>Phone number<input type="tel" name="phone" value="{{ old('phone') }}" /></label><label>Your subject<input type="text" name="subject" value="{{ old('subject') }}" /></label><label class="full">Your message (optional)<textarea name="message" rows="5" required>{{ old('message') }}</textarea></label>
+                    <div class="full"><button type="submit" class="btn btn-primary btn-md">Get In Touch</button></div>
                 </form>
             </div>
             <div class="reveal cf-map" style="transition-delay:150ms"><iframe title="Carte" src="https://www.google.com/maps?q=London+Eye,+London,+United+Kingdom&amp;output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade"></iframe></div>

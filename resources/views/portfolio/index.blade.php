@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Portfolio – Oilrigpro')
+@section('title', 'Réalisations – CES')
 
 @section('content')
 <main>

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $project->title . ' – Oilrigpro')
+@section('title', $project->title . ' – CES')
 
 @section('content')
 <main>

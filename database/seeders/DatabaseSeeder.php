@@ -16,10 +16,13 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         User::firstOrCreate(
-            ['email' => 'admin@oilrigpro.test'],
-            ['name' => 'Admin', 'password' => 'ChangeMe123!'], // le cast 'hashed' s'occupe du hash
+            ['email' => 'admin@ces-ci.com'],
+            ['name' => 'Admin', 'password' => 'ChangeMe123!'],
         );
 
-        $this->call(ProjectSeeder::class);
+        $this->call([
+            ProjectSeeder::class,
+            ContentSeeder::class,
+        ]);
     }
 }

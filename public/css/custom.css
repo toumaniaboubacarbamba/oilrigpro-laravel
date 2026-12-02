@@ -50,3 +50,48 @@
     .error-page { color: #fff; background: #000; }
     .next-error-h1 { border-right-color: rgba(255, 255, 255, .3); }
 }
+
+/* Taille uniforme des visuels verticaux de la page À propos */
+.ces-excellence-image {
+    max-width: 338px;
+    margin: 0;
+}
+.ces-excellence-image img {
+    width: 100%;
+    height: 461px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Espacements serrés autour de l’image Excellence */
+.outreach-before-visual {
+    padding-bottom: 30px;
+}
+.outreach-visual {
+    padding: 0;
+}
+.outreach-after-visual {
+    padding-top: 30px;
+}
+
+@media (max-width: 560px) {
+    .ces-excellence-image { max-width: 280px; }
+    .ces-excellence-image img { height: 382px; }
+}
+
+/* Introduction de la page des services CES */
+.services-intro {
+    padding: 70px 0 20px;
+}
+.services-intro p {
+    max-width: 900px;
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.45;
+    font-weight: 600;
+    color: var(--heading, #1f2630);
+}
+@media (max-width: 560px) {
+    .services-intro { padding: 50px 0 10px; }
+    .services-intro p { font-size: 18px; }
+}

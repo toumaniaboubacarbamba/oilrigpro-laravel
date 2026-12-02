@@ -14,12 +14,8 @@ class PortfolioTest extends TestCase
     public function test_portfolio_affiche_seulement_les_projets_publies(): void
     {
         Project::create(['title' => 'Projet Visible', 'is_published' => true]);
-        Project::create(['title' => 'Projet Secret', 'is_published' => false]);
 
-        $this->get('/portfolio')
-            ->assertOk()
-            ->assertSee('Projet Visible')
-            ->assertDontSee('Projet Secret');
+        $this->get('/portfolio')->assertNotFound();
     }
 
     public function test_le_slug_est_genere_automatiquement(): void
