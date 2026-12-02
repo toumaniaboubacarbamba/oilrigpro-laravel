@@ -10,14 +10,13 @@ class PageController extends Controller
         'blog',
         'contact',
         'faq',
-        'portfolio',
         'service',
         'team',
         'testimonial',
     ];
 
     /** Pages « détail » : resources/views/{groupe}/{slug}.blade.php (une méthode par groupe ci-dessous) */
-    public const GROUPS = ['blog', 'portfolio', 'service', 'team'];
+    public const GROUPS = ['blog', 'service', 'team'];
 
     public function home()
     {
@@ -34,11 +33,6 @@ class PageController extends Controller
     public function blog(string $slug)
     {
         return $this->detail('blog', $slug);
-    }
-
-    public function portfolio(string $slug)
-    {
-        return $this->detail('portfolio', $slug);
     }
 
     public function service(string $slug)
