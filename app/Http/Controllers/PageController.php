@@ -8,34 +8,15 @@ class PageController extends Controller
     public const PAGES = [
         'about',
         'blog',
-        'blog-2-columns-sidebar',
-        'blog-grid-2',
-        'blog-grid-3',
-        'blog-grid-4',
-        'blog-grid-overlay',
-        'blog-list',
         'contact',
-        'end-to-end-oil-and-gas-solutions',
         'faq',
-        'home-2',
-        'home-3',
-        'home-4',
-        'home-5',
-        'landing-page',
         'portfolio',
-        'portfolio-grid-2',
-        'portfolio-grid-3',
-        'portfolio-grid-4',
         'service',
-        'service-classic-pro',
-        'service-classic-style',
-        'service-modern-style',
-        'services-default',
         'team',
         'testimonial',
     ];
 
-    /** Pages « détail » : resources/views/{groupe}/{slug}.blade.php */
+    /** Pages « détail » : resources/views/{groupe}/{slug}.blade.php (une méthode par groupe ci-dessous) */
     public const GROUPS = ['blog', 'portfolio', 'service', 'team'];
 
     public function home()
@@ -50,9 +31,28 @@ class PageController extends Controller
         return view('pages.' . $page);
     }
 
-    public function detail(string $group, string $slug)
+    public function blog(string $slug)
     {
-        abort_unless(in_array($group, self::GROUPS, true), 404);
+        return $this->detail('blog', $slug);
+    }
+
+    public function portfolio(string $slug)
+    {
+        return $this->detail('portfolio', $slug);
+    }
+
+    public function service(string $slug)
+    {
+        return $this->detail('service', $slug);
+    }
+
+    public function team(string $slug)
+    {
+        return $this->detail('team', $slug);
+    }
+
+    private function detail(string $group, string $slug)
+    {
         abort_unless(view()->exists($group . '.' . $slug), 404);
 
         return view($group . '.' . $slug);

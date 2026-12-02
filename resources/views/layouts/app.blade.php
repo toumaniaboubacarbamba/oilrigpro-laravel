@@ -16,11 +16,7 @@
     <div class="cursor-ring" aria-hidden="true"></div>
     <div class="cursor-dot" aria-hidden="true"></div>
 
-    @if (request()->is('landing-page'))
-        @include('partials.header-landing')
-    @else
-        @include('partials.header')
-    @endif
+    @include('partials.header')
 
     @yield('content')
 

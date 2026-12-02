@@ -13,9 +13,9 @@ foreach (PageController::PAGES as $page) {
 }
 
 // Pages détail : /blog/{slug}, /portfolio/{slug}, /service/{slug}, /team/{slug}
+// (la méthode du contrôleur porte le nom du groupe : blog(), portfolio(), service(), team())
 foreach (PageController::GROUPS as $group) {
-    Route::get('/' . $group . '/{slug}', [PageController::class, 'detail'])
-        ->defaults('group', $group)
+    Route::get('/' . $group . '/{slug}', [PageController::class, $group])
         ->where('slug', '[a-z0-9-]+')
         ->name($group . '.detail');
 }
