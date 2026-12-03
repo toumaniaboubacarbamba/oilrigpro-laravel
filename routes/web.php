@@ -3,23 +3,17 @@
 use App\Http\Controllers\PageController;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/lang/{locale}', [PageController::class, 'switchLanguage'])
+    ->whereIn('locale', ['fr', 'en'])
+    ->name('lang.switch');
+
 Route::get('/', [PageController::class, 'home'])->name('home');
 
-// Pages simples (/about, /faq, /home-2, /blog-list, /portfolio-grid-3…)
-foreach (PageController::PAGES as $page) {
-    Route::get('/' . $page, [PageController::class, 'show'])
-        ->defaults('page', $page)
-        ->name($page);
-}
+Route::get('/service/{slug}', [PageController::class, 'service'])->name('service.show');
+Route::get('/projects/{slug}', [PageController::class, 'blog'])->name('projects.show');
+Route::get('/blog/{slug}', [PageController::class, 'blog'])->name('blog.show');
+Route::get('/team/{slug}', [PageController::class, 'team'])->name('team.show');
 
-// Réalisations temporairement masquées : aucune information CES disponible.
-
-// Pages détail : /blog/{slug}, /service/{slug}, /team/{slug}
-// (la méthode du contrôleur porte le nom du groupe : blog(), portfolio(), service(), team())
-foreach (PageController::GROUPS as $group) {
-    Route::get('/' . $group . '/{slug}', [PageController::class, $group])
-        ->where('slug', '[a-z0-9-]+')
-        ->name($group . '.detail');
-}
-
-Route::post('/contact', [PageController::class, 'storeContact'])->name('contact.store');
+Route::get('/{page}', [PageController::class, 'show'])
+    ->where('page', 'about|team|faq|testimonial|contact|service|projects|blog|blog-2-columns-sidebar|blog-grid-2|blog-grid-3|blog-grid-4|blog-grid-overlay|blog-list')
+    ->name('page.show');
